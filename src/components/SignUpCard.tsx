@@ -1,16 +1,13 @@
 "use client";
 
 import chroma from "chroma-js";
+import { signIn } from "@/lib/auth-client";
 
 interface SignUpCardProps {
   baseColor?: string;
-  onGitHubClick?: () => void;
 }
 
-export default function SignUpCard({
-  baseColor = "#ffe169",
-  onGitHubClick,
-}: SignUpCardProps) {
+export default function SignUpCard({ baseColor = "#ffe169" }: SignUpCardProps) {
   const accent = chroma(baseColor);
   const borderColor = accent.darken(1.6).desaturate(0.8).hex();
   const cardBg = chroma("#f5f5f5").hex();
@@ -41,12 +38,18 @@ export default function SignUpCard({
       <div className="flex items-center justify-center px-4 py-12">
         <button
           type="button"
-          onClick={onGitHubClick}
+          onClick={async () => {
+            await signIn.social({
+              provider: "github",
+              callbackURL: process.env.NEXT_PUBLIC_FRONTEND_URL + "/app",
+            });
+          }}
           style={{
             backgroundColor: accent.hex(),
             borderColor: borderColor,
             color: textColor,
           }}
+
           className="rounded-full border-2 px-8 py-2 text-sm font-semibold shadow-[1px_3px_0px_rgba(0,0,0,0.25)] active:translate-x-px active:translate-y-0.5 active:shadow-[0px_1px_0px_rgba(0,0,0,0.25)] sm:text-base"
         >
           Continue with GitHub

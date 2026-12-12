@@ -10,15 +10,12 @@ export default function Header({
   title = "Scribble",
 }: HeaderProps) {
   const headerBg = chroma(baseColor);
-  const borderColor = headerBg.darken(1.6).desaturate(0.8).hex();
-  const textColor =
-    chroma.contrast(headerBg, "#18181b") >= 4.5 ? "#18181b" : "#ffffff";
+  const textColor = headerBg.darken(4).css();
 
   return (
     <header
       style={{
         backgroundColor: headerBg.hex(),
-        borderBottomColor: borderColor,
       }}
       className="relative z-10 flex w-full flex-1 items-center p-4 shadow-[0px_5px_0px_rgba(0,0,0,0.2)] 2xl:px-0"
     >

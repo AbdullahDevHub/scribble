@@ -10,8 +10,10 @@
   },
   "dependencies": {
     "axios": "^1.22.0",
+    "better-auth": "^1.7.30",
     "chroma-js": "^3.3.0",
     "next": "16.5.1",
+    "next-safe-action": "^8.7.4",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },

@@ -12,7 +12,7 @@
     transparent 0px,
     transparent 32px,
     #eadde1 32px,
-    #eadde1 33px
+    #eadde1 34px
   );
 }
 
@@ -21,6 +21,8 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-architects-daughter);
   --font-mono: var(--font-geist-mono);
+  --breakpoint-8xl: 1500px;
+  --spacing-8xl: 1500px;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -34,4 +36,8 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-architects-daughter), cursive;
+}
+
+button {
+  cursor: pointer;
 }

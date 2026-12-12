@@ -11,26 +11,25 @@ export default function Header({
 }: HeaderProps) {
   const headerBg = chroma(baseColor);
   const borderColor = headerBg.darken(1.6).desaturate(0.8).hex();
-  const shadowColor = headerBg.darken(2.5).alpha(0.15).css();
-  const textColor = chroma.contrast(headerBg, "#18181b") >= 4.5 ? "#18181b" : "#ffffff";
+  const textColor =
+    chroma.contrast(headerBg, "#18181b") >= 4.5 ? "#18181b" : "#ffffff";
 
   return (
     <header
       style={{
         backgroundColor: headerBg.hex(),
         borderBottomColor: borderColor,
-        boxShadow: `0 1px 2px ${shadowColor}`,
       }}
-      className="absolute left-0 top-0 z-10 flex h-16 w-full select-none items-center border-b px-6 md:px-16"
+      className="relative z-10 flex w-full flex-1 items-center p-4 shadow-[0px_5px_0px_rgba(0,0,0,0.2)] 2xl:px-0"
     >
-      <h1
-        style={{ color: textColor }}
-        className="text-2xl tracking-wide font-normal"
-      >
-        {title}
-      </h1>
+      <nav className="max-w-8xl mx-auto w-full">
+        <h1
+          style={{ color: textColor }}
+          className="text-xl font-semibold tracking-wide text-shadow-[1px_1px_0px_rgba(0,0,0,0.2)] lg:text-2xl"
+        >
+          {title}
+        </h1>
+      </nav>
     </header>
   );
 }
-
-

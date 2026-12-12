@@ -1,14 +1,25 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
+  --background: #f5f3f4;
   --foreground: #171717;
+}
+
+@utility bg-notebook {
+  background-color: #f5f3f4;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 32px,
+    #eadde1 32px,
+    #eadde1 33px
+  );
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-architects-daughter);
   --font-mono: var(--font-geist-mono);
 }
 
@@ -22,5 +33,5 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-architects-daughter), cursive;
 }

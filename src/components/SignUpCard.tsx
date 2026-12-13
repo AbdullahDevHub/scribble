@@ -2,6 +2,7 @@
 
 import chroma from "chroma-js";
 import { signIn } from "@/lib/auth-client";
+import { useState } from "react";
 
 interface SignUpCardProps {
   baseColor?: string;
@@ -13,6 +14,8 @@ export default function SignUpCard({ baseColor = "#ffe169" }: SignUpCardProps) {
   const cardBg = chroma("#f5f5f5").hex();
   const cardShadow = chroma("#18181b").alpha(0.25).css();
   const textColor = accent.darken(3).css();
+
+  const [signing, setSigning] = useState(false);
 
   return (
     <div
@@ -39,6 +42,7 @@ export default function SignUpCard({ baseColor = "#ffe169" }: SignUpCardProps) {
         <button
           type="button"
           onClick={async () => {
+            setSigning(true);
             await signIn.social({
               provider: "github",
               callbackURL: process.env.NEXT_PUBLIC_FRONTEND_URL + "/app",
@@ -52,7 +56,7 @@ export default function SignUpCard({ baseColor = "#ffe169" }: SignUpCardProps) {
 
           className="rounded-full border-2 px-8 py-2 text-sm font-semibold shadow-[1px_3px_0px_rgba(0,0,0,0.25)] active:translate-x-px active:translate-y-0.5 active:shadow-[0px_1px_0px_rgba(0,0,0,0.25)] sm:text-base"
         >
-          Continue with GitHub
+          {signing ? "Signing in..." : "Continue with GitHub"}
         </button>
       </div>
     </div>

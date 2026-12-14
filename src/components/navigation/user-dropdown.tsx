@@ -58,7 +58,7 @@ export default function UserDropdown({
           </div>
           <div className="flex flex-col items-center pb-2">
             <button
-              className="w-full border-2 border-red-300 bg-red-200 shadow-[2px_3px_0px_rgba(0,0,0,0.15)] active:translate-x-px active:translate-y-0.5 active:shadow-[1px_1px_0px_rgba(0,0,0,0.15)]"
+              className="w-full border-2 border-red-300 bg-red-200 shadow-[1px_2px_0px_rgba(0,0,0,0.15)] active:translate-x-px active:translate-y-px active:shadow-[0px_1px_0px_rgba(0,0,0,0.15)]"
               disabled={signingOut}
               onClick={async () => {
                 setSigningOut(true);

@@ -3,7 +3,7 @@
 import chroma from "chroma-js";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import UserDropdown from "@/components/navigation/user-dropdown";
+import UserDropdown from "./user-dropdown";
 import { User } from "better-auth";
 
 interface HeaderProps {
@@ -33,7 +33,7 @@ export default function Header({
       className="relative z-10 flex w-full flex-1 items-center p-4 shadow-[0px_5px_0px_rgba(0,0,0,0.2)] 2xl:px-0"
     >
       <nav className="max-w-8xl mx-auto flex w-full items-center justify-between">
-        <h1 className="text-xl font-semibold tracking-wide text-shadow-[1px_1px_0px_rgba(0,0,0,0.2)] lg:text-2xl">
+        <h1 className="cursor-pointer text-xl font-semibold tracking-wide text-shadow-[1px_1px_0px_rgba(0,0,0,0.2)] active:translate-y-px lg:text-2xl">
           {title}
         </h1>
         <div className="hidden gap-4 text-lg font-semibold text-shadow-[1px_1px_0px_rgba(0,0,0,0.2)] sm:flex">
@@ -63,12 +63,10 @@ export default function Header({
           {links.map(
             (link) =>
               pathname !== link.path && (
-                <Link
-                  href={link.path}
-                  key={link.path}
-                  className="text-base font-semibold underline text-shadow-[1px_1px_0px_rgba(0,0,0,0.2)] active:translate-y-px sm:hidden"
-                >
-                  {link.name}
+                <Link href={link.path} key={link.path} className="sm:hidden">
+                  <button className="w-14 border-2 bg-white/50 p-px text-sm font-semibold shadow-[1px_2px_0px_rgba(0,0,0,0.25)] active:translate-x-px active:translate-y-px active:shadow-[0px_1px_0px_rgba(0,0,0,0.25)]">
+                    {link.name}
+                  </button>
                 </Link>
               ),
           )}

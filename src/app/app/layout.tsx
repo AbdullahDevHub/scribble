@@ -1,5 +1,5 @@
 import { PropsWithChildren } from "react";
-import Header from "@/components/Header";
+import Header from "@/components/navigation/Header";
 import { redirect } from "next/navigation";
 import { auth } from "@/server/auth";
 import { headers } from "next/headers";

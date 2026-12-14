@@ -51,7 +51,7 @@ export default function SignUpCard({ baseColor = "#ffe169" }: SignUpCardProps) {
             borderColor: borderColor,
           }}
 
-          className="w-50 rounded-full border-2 py-2 text-sm font-semibold shadow-[1px_3px_0px_rgba(0,0,0,0.25)] active:translate-x-px active:translate-y-0.5 active:shadow-[0px_1px_0px_rgba(0,0,0,0.25)] sm:w-55 sm:text-base"
+          className="w-50 border-2 py-2 text-sm font-semibold shadow-[1px_3px_0px_rgba(0,0,0,0.25)] active:translate-x-px active:translate-y-0.5 active:shadow-[0px_1px_0px_rgba(0,0,0,0.25)] sm:w-55 sm:text-base"
         >
           {signing ? "Signing in..." : "Continue with GitHub"}
         </button>

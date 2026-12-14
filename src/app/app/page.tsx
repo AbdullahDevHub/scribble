@@ -1,3 +1,5 @@
+import { redirect } from "next/navigation";
+
 export default function AppPage() {
-  return <div className="flex-1">main page</div>;
+  redirect("/app/notes");
 }

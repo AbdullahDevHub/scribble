@@ -4,7 +4,7 @@ Scribbles is a notes + todo list application which features paper-like UI and 3d
 
 **Roles:**
 
-[Frontend](https://github.com/AbdullahDevHub/scribble): [AbdullahDevHub](https://github.com/AbdullahDevHub)
+Frontend: [AbdullahDevHub](https://github.com/AbdullahDevHub) & [MohdDawoodO](https://github.com/MohdDawoodO)
 
 [Backend](https://github.com/MohdDawoodO/scribble-backend): [MohdDawoodO](https://github.com/MohdDawoodO)
 

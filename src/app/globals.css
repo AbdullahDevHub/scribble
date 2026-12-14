@@ -23,6 +23,8 @@
   --font-mono: var(--font-geist-mono);
   --breakpoint-8xl: 1500px;
   --spacing-8xl: 1500px;
+  --color-paper-pink: #eadde1;
+  --color-text: #3b2b00;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -34,6 +36,7 @@
 
 body {
   font-family: var(--font-architects-daughter), cursive;
+  color: #3b2b00;
 }
 
 button {

@@ -1,14 +1,17 @@
 import { PropsWithChildren } from "react";
 import Header from "@/components/Header";
-import { checkAuthentication } from "@/actions/check-auth";
 import { redirect } from "next/navigation";
+import { auth } from "@/server/auth";
+import { headers } from "next/headers";
 
 export const instant = false;
 
 export default async function AppLayout({ children }: PropsWithChildren) {
-  const authenticated = await checkAuthentication();
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  });
 
-  if (!authenticated) redirect("/");
+  if (!session) redirect("/app");
 
   return (
     <div className="flex flex-col">

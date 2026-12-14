@@ -1,13 +1,16 @@
 import SignUpCard from "@/components/SignUpCard";
 import { redirect } from "next/navigation";
-import { checkAuthentication } from "@/actions/check-auth";
+import { auth } from "@/server/auth";
+import { headers } from "next/headers";
 
 export const instant = false;
 
 export default async function Home() {
-  const authenticated = await checkAuthentication();
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  });
 
-  if (authenticated) redirect("/app");
+  if (session) redirect("/app");
 
   return (
     <div className="relative min-h-screen">

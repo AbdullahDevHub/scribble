@@ -9,9 +9,13 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
     "axios": "^1.22.0",
     "better-auth": "^1.7.30",
     "chroma-js": "^3.3.0",
+    "dotenv": "^18.0.10",
+    "drizzle-kit": "^0.31.11",
+    "drizzle-orm": "^0.45.4",
     "lucide-react": "^1.91.0",
     "next": "16.5.1",
     "next-safe-action": "^8.7.4",

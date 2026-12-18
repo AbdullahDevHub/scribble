@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Architects_Daughter, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import WakeBackend from "@/components/wake-backend";
 
 const architectsDaughter = Architects_Daughter({
   weight: "400",
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <div className="h-full w-0.75 bg-[#eaabbe]" />
           <div className="h-full w-0.75 bg-[#eaabbe]" />
         </div>
+        <WakeBackend />
       </body>
     </html>
   );

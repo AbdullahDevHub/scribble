@@ -32,7 +32,7 @@ export default function SignUpCard({ baseColor = "#ffe169" }: SignUpCardProps) {
         }}
         className="border-b-2 px-4 py-2 shadow-[0px_2px_0px_rgba(0,0,0,0.2)]"
       >
-        <h2 className="text-lg font-semibold">Sign up</h2>
+        <h2 className="text-lg font-semibold opacity-80">Sign up</h2>
       </div>
 
       <div className="flex items-center justify-center px-4 py-12">
@@ -51,9 +51,11 @@ export default function SignUpCard({ baseColor = "#ffe169" }: SignUpCardProps) {
             borderColor: borderColor,
           }}
 
-          className="w-50 border-2 py-2 text-sm font-semibold shadow-[1px_3px_0px_rgba(0,0,0,0.25)] active:translate-x-px active:translate-y-0.5 active:shadow-[0px_1px_0px_rgba(0,0,0,0.25)] sm:w-55 sm:text-base"
+          className="w-50 border-2 py-2 text-sm font-semibold shadow-[1px_2px_0px_rgba(0,0,0,0.25)] active:translate-x-px active:translate-y-px active:shadow-[0px_1px_0px_rgba(0,0,0,0.25)] sm:w-55 sm:text-base"
         >
-          {signing ? "Signing in..." : "Continue with GitHub"}
+          <span className="opacity-80">
+            {signing ? "Signing in..." : "Continue with GitHub"}
+          </span>
         </button>
       </div>
     </div>
